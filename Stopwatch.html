@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Stopwatch</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+      background-color: antiquewhite;
+    }
+
+    #time {
+      font-size: 48px;
+      margin-bottom: 10px;
+      padding-top: 50px;
+    }
+
+    button {
+      margin: 5px;
+      padding: 10px 20px;
+      font-size: 16px;
+      
+    }
+
+    .startbut {
+      border-radius: 10px;
+     box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
+    background-color:green;
+    border-style: inset;
+    font-size: larger;
+    font-family:'Times New Roman', Times, serif;
+    }
+
+    .stopbutton {
+      border-radius: 10px;
+      background-color:orangered;
+      border-color: none;
+      border-style:inset;
+       font-size: larger;
+      font-weight: 20px;
+
+      font-family:'Times New Roman', Times, serif;
+      box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
+    }
+
+    .resetbut {
+      border-radius: 10px;
+      background-color:red;
+      border-style: inset;
+       font-size: larger;
+      font-family:'Times New Roman', Times, serif;
+      box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
+    }
+
+    .lapbut {
+      border-radius: 10px;
+       font-size: larger;
+      border-style: inset;
+      font-family:'Times New Roman', Times, serif;
+      background-color:lightseagreen;
+      box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
+    }
+
+    .containbox {
+      background-color: white;
+      height: 200px;
+      width: 600px;
+      border-radius: 10px;
+      box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
+      margin-left: 500px;
+      margin-top: 200px;
+
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    .lapbox{
+     height: auto;
+     width: auto;
+     background-color:aquamarine;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="containbox">
+    <div id="time">00:00:00</div>
+    <button class="startbut" style="cursor: pointer;"onclick="start()">Start</button>
+    <button class="stopbutton" style="cursor: pointer;"onclick="pause()">Pause</button>
+    <button class="resetbut" style="cursor: pointer;"onclick="reset()">Reset</button>
+    <button class="lapbut" style="cursor: pointer;"onclick="lap()">Lap</button>
+  </div>
+  <div class="lapbox"></div>
+  <ul id="laps"></ul>
+  <div>
+  
+
+  <script>
+    let timer;
+    let [h, m, s] = [0, 0, 0];
+    let running = false;
+
+    function updateDisplay() {
+      document.getElementById('time').textContent =
+        `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function tick() {
+      s++;
+      if (s == 60) { s = 0; m++; }
+      if (m == 60) { m = 0; h++; }
+      updateDisplay();
+    }
+
+    function start() {
+      if (!running) {
+        running = true;
+        timer = setInterval(tick, 1000);
+      }
+    }
+
+    function pause() {
+      clearInterval(timer);
+      running = false;
+    }
+
+    function reset() {
+      pause();
+      [h, m, s] = [0, 0, 0];
+      updateDisplay();
+      document.getElementById('laps').innerHTML = "";
+    }
+
+    function lap() {
+      const lapTime = document.createElement("li");
+      lapTime.textContent = document.getElementById('time').textContent;
+      document.getElementById('laps').appendChild(lapTime);
+    }
+  </script>
+</body>
+
+</html>
